@@ -1,0 +1,8 @@
+django
+python-decouple
+requests
+django-crispy-forms
+gunicorn
+whitenoise
+xhtml2pdf
+africastalking

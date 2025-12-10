@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Attendant Dashboard{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0">Attendant Dashboard - Release Water</h4>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info d-flex justify-content-between align-items-center">
+            <strong>Main Tank Status:</strong>
+            {% if tank.current_level < 2000 %} <span class="badge bg-danger fs-5">{{ tank.current_level }} / {{
+                tank.capacity }} Litres (LOW)</span>
+                {% else %}
+                <span class="badge bg-primary fs-5">{{ tank.current_level }} / {{ tank.capacity }} Litres</span>
+                {% endif %}
+        </div>
+        {% if payments %}
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Time</th>
+                        <th>Customer</th>
+                        <th>Litres</th>
+                        <th>Amount (KES)</th>
+                        <th>Receipt</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.transaction_date|date:"M d, Y H:i" }}</td>
+                        <td>{{ payment.user.username }}<br><small class="text-muted">{{ payment.phone_number }}</small>
+                        </td>
+                        <td class="fw-bold fs-5">{{ payment.litres }}L</td>
+                        <td>{{ payment.amount }}</td>
+                        <td>{{ payment.mpesa_receipt }}</td>
+                        <td>
+                            <form action="{% url 'release_water' payment.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-sm w-100"
+                                    onclick="return confirm('Release {{ payment.litres }}L to {{ payment.user.username }}?')">
+                                    Release Water
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">
+            No paid orders pending release.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

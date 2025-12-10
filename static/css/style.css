@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Blue-Gold Theme */
+:root {
+    --primary-color: #00509d;
+    --gold-color: #ffd700;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --info-color: #0dcaf0;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --body-bg: #f4f7f6;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --card-radius: 16px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--body-bg);
+    color: #333;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+}
+
+/* Gradient Navbar */
+.navbar {
+    background: linear-gradient(135deg, #00296b 0%, #00509d 50%, #ffd700 100%) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #ffd700 !important;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(45deg, #00509d, #003f7f);
+    color: white;
+    font-weight: 600;
+    padding: 1.25rem;
+    border-bottom: none;
+}
+
+.card-header.bg-info {
+    background: linear-gradient(45deg, #00509d, #0096ff);
+}
+
+.card-header.bg-success {
+    background: linear-gradient(45deg, #198754, #20c997);
+}
+
+.card-header.bg-warning {
+    background: linear-gradient(45deg, #ffc107, #ffdb4d);
+    color: #000;
+}
+
+.card-header.bg-secondary {
+    background: linear-gradient(45deg, #6c757d, #495057);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #00509d, #00296b);
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 80, 157, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #00296b, #001f52);
+    box-shadow: 0 6px 12px rgba(0, 80, 157, 0.4);
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #198754, #157347);
+    border: none;
+    box-shadow: 0 4px 6px rgba(25, 135, 84, 0.3);
+}
+
+/* Badges */
+.badge {
+    padding: 0.6em 1em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+}
+
+/* Auth Pages */
+.auth-container {
+    max-width: 450px;
+    margin: 5rem auto;
+}
+
+/* Gradient Text */
+.text-gold {
+    color: #ffd700;
+    background: -webkit-linear-gradient(45deg, #ffd700, #ffb700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+/* Landing Page Enhancements */
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+}
+
+.carousel-item {
+    transition: transform .6s ease-in-out;
+}
